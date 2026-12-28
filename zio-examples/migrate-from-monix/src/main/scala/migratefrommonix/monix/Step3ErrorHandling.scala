@@ -30,10 +30,9 @@ object Step3ErrorHandling extends TaskApp {
 
       // onErrorRestart — retry N times; the counter lives outside the thunk so it survives restarts
       attempts = new AtomicInteger(0)
-      r4 <- Task
-              .eval({
-                val n = attempts.incrementAndGet(); if (n < 3) throw new RuntimeException("retry") else "ok"
-              })
+      r4 <- Task.eval {
+              val n = attempts.incrementAndGet(); if (n < 3) throw new RuntimeException("retry") else "ok"
+            }
               .onErrorRestart(3)
 
       _ <- Task.eval(println(s"r1=$r1 r2=$r2 r3=$r3 r4=$r4"))

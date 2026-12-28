@@ -1236,8 +1236,9 @@ object ZLayer extends ZLayerCompanionVersionSpecific {
      * Returns a layer that produces a reloadable version of this service, where
      * the reloading schedule is derived from the layer input.
      */
-    def reloadableAutoFromConfig[RIn2](scheduleFromConfig: ZEnvironment[RIn2] => Schedule[RIn with RIn2, Any, Any])(
-      implicit
+    def reloadableAutoFromConfig[RIn2](
+      scheduleFromConfig: ZEnvironment[RIn2] => Schedule[RIn with RIn2, Any, Any]
+    )(implicit
       tagOut: Tag[ROut],
       trace: Trace
     ): ZLayer[RIn with RIn2, E, Reloadable[ROut]] =
@@ -1711,7 +1712,9 @@ object ZLayer extends ZLayerCompanionVersionSpecific {
           Nothing,
           O
         ]
-        def apply(f: (A, B, C, D, E, F, G, H, I, J, K, L, M, N) => O)(implicit trace: Trace): ZLayer[
+        def apply(f: (A, B, C, D, E, F, G, H, I, J, K, L, M, N) => O)(implicit
+          trace: Trace
+        ): ZLayer[
           A with B with C with D with E with F with G with H with I with J with K with L with M with N,
           Nothing,
           O
@@ -1774,7 +1777,9 @@ object ZLayer extends ZLayerCompanionVersionSpecific {
           Nothing,
           P
         ]
-        def apply(f: (A, B, C, D, E, F, G, H, I, J, K, L, M, N, O) => P)(implicit trace: Trace): ZLayer[
+        def apply(f: (A, B, C, D, E, F, G, H, I, J, K, L, M, N, O) => P)(implicit
+          trace: Trace
+        ): ZLayer[
           A with B with C with D with E with F with G with H with I with J with K with L with M with N with O,
           Nothing,
           P
@@ -1839,7 +1844,9 @@ object ZLayer extends ZLayerCompanionVersionSpecific {
           Nothing,
           Q
         ]
-        def apply(f: (A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P) => Q)(implicit trace: Trace): ZLayer[
+        def apply(f: (A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P) => Q)(implicit
+          trace: Trace
+        ): ZLayer[
           A with B with C with D with E with F with G with H with I with J with K with L with M with N with O with P,
           Nothing,
           Q
@@ -1921,7 +1928,9 @@ object ZLayer extends ZLayerCompanionVersionSpecific {
           Nothing,
           R
         ]
-        def apply(f: (A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q) => R)(implicit trace: Trace): ZLayer[
+        def apply(f: (A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q) => R)(implicit
+          trace: Trace
+        ): ZLayer[
           A with B
             with C
             with D
@@ -2054,7 +2063,9 @@ object ZLayer extends ZLayerCompanionVersionSpecific {
         ]
         def apply(
           f: (A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R) => S
-        )(implicit trace: Trace): ZLayer[
+        )(implicit
+          trace: Trace
+        ): ZLayer[
           A with B
             with C
             with D
@@ -2196,7 +2207,9 @@ object ZLayer extends ZLayerCompanionVersionSpecific {
         ]
         def apply(
           f: (A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S) => T
-        )(implicit trace: Trace): ZLayer[
+        )(implicit
+          trace: Trace
+        ): ZLayer[
           A with B
             with C
             with D
@@ -2344,7 +2357,9 @@ object ZLayer extends ZLayerCompanionVersionSpecific {
         ]
         def apply(
           f: (A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T) => U
-        )(implicit trace: Trace): ZLayer[
+        )(implicit
+          trace: Trace
+        ): ZLayer[
           A with B
             with C
             with D
@@ -2498,7 +2513,9 @@ object ZLayer extends ZLayerCompanionVersionSpecific {
         ]
         def apply(
           f: (A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U) => V
-        )(implicit trace: Trace): ZLayer[
+        )(implicit
+          trace: Trace
+        ): ZLayer[
           A with B
             with C
             with D
@@ -2658,7 +2675,9 @@ object ZLayer extends ZLayerCompanionVersionSpecific {
         ]
         def apply(
           f: (A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V) => W
-        )(implicit trace: Trace): ZLayer[
+        )(implicit
+          trace: Trace
+        ): ZLayer[
           A with B
             with C
             with D
