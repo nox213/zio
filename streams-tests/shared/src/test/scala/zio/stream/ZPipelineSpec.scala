@@ -114,7 +114,7 @@ object ZPipelineSpec extends ZIOBaseSpec {
         test("evaluates the initial state once per run") {
           for {
             evaluated <- ZIO.succeed(new java.util.concurrent.atomic.AtomicInteger(0))
-            pipeline   = ZPipeline.mapAccum[Int, Int, Int]({ evaluated.incrementAndGet(); 10 })((s, i) => (s + i, s + i))
+            pipeline   = ZPipeline.mapAccum[Int, Int, Int] { evaluated.incrementAndGet(); 10 }((s, i) => (s + i, s + i))
             first     <- ZStream(1, 2).via(pipeline).runCollect
             second    <- ZStream(3).via(pipeline).runCollect
             count     <- ZIO.succeed(evaluated.get)
@@ -140,7 +140,7 @@ object ZPipelineSpec extends ZIOBaseSpec {
           for {
             evaluated <- ZIO.succeed(new java.util.concurrent.atomic.AtomicInteger(0))
             pipeline =
-              ZPipeline.scan[Int, Int]({ evaluated.incrementAndGet(); 10 })(_ + _)
+              ZPipeline.scan[Int, Int] { evaluated.incrementAndGet(); 10 }(_ + _)
             result <- ZStream(1, 2).via(pipeline).runCollect
             count  <- ZIO.succeed(evaluated.get)
           } yield assertTrue(result == Chunk(10, 11, 13), count == 1)

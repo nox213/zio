@@ -37,10 +37,9 @@ object Step3ErrorHandling extends ZIOAppDefault {
 
       // retryN — replace onErrorRestart
       attempts = new java.util.concurrent.atomic.AtomicInteger(0)
-      r5 <- ZIO
-              .attempt({
-                val n = attempts.incrementAndGet(); if (n < 3) throw new RuntimeException("retry") else "ok"
-              })
+      r5 <- ZIO.attempt {
+              val n = attempts.incrementAndGet(); if (n < 3) throw new RuntimeException("retry") else "ok"
+            }
               .retryN(3)
 
       _ <- ZIO.succeed(println(s"r1=$r1 r2=$r2 r3=$r3 r4=$r4 r5=$r5"))

@@ -727,28 +727,31 @@ object FunctionConstructor {
     T: Tag,
     U: Tag,
     Z
-  ]: WithOut[(A, B, C, D, F, G, H, I, J, K, L, M, N, O, P, Q, S, T, U) => Z, ZIO[
-    A with B
-      with C
-      with D
-      with F
-      with G
-      with H
-      with I
-      with J
-      with K
-      with L
-      with M
-      with N
-      with O
-      with P
-      with Q
-      with S
-      with T
-      with U,
-    Nothing,
-    Z
-  ]] =
+  ]: WithOut[
+    (A, B, C, D, F, G, H, I, J, K, L, M, N, O, P, Q, S, T, U) => Z,
+    ZIO[
+      A with B
+        with C
+        with D
+        with F
+        with G
+        with H
+        with I
+        with J
+        with K
+        with L
+        with M
+        with N
+        with O
+        with P
+        with Q
+        with S
+        with T
+        with U,
+      Nothing,
+      Z
+    ]
+  ] =
     new FunctionConstructor[(A, B, C, D, F, G, H, I, J, K, L, M, N, O, P, Q, S, T, U) => Z] {
       type Out = ZIO[
         A with B
